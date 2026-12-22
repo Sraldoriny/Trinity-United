@@ -2,7 +2,9 @@
 
 Build across Cape Trinity as **one continuous 8 × 8 km city** in SimCity (2013). RC2 includes one-way roads, ramps, roundabouts, pedestrian paths, extended zoom, resource maps and adjustments for long-distance utilities and commuting.
 
-**Private playtest** · Windows · EA app · Cities of Tomorrow required · Single-player only
+**Release candidate 2** · Windows · EA app · Cities of Tomorrow required · Single-player only
+
+> This project is not endorsed by or affiliated with EA or its licensors.
 
 ## Get RC2
 
@@ -39,8 +41,30 @@ If GitHub opens a file preview, choose **Download raw file**. Extract the instal
 
 Close SimCity. Run `Uninstall.cmd` as administrator and paste the same game folder. Reinstall RC2 before opening an 8 km save. If setup reports a conflict or a different game build, stop and check `Setup/Details.txt`.
 
-## Credits and verification
+## Credits
 
-OpenSCP R12 and map tools by Fluffy_CX. The road package combines Project Akar, Akar Roads Set, UDoN 1.9, Pedestrian Path, and Coastline and Waterways. See `Setup/Credits.txt` and `Setup/OpenSCP-LICENSE.txt` in the ZIP. Keep this bundle private while redistribution permissions remain unverified.
+Map integration, testing and installer by Sraldoriny. Original game by Maxis and Electronic Arts. The merged road package adapts the five community mods listed below. Additional icon and artwork credit goes to Banwashere (Ban).
 
-The ZIP’s SHA-256 checksum is `92524d549fda6c2f2543e5e5b98bea8959bf476c620d7141e3fbc579502495b0`.
+- [OpenSCP R12 runtime and map tools](https://github.com/Fluffy-SC2013/fluffy-open-scp) — Fluffy_CX and the OpenSCP contributors
+- [Project Akar 2.0 and Akar Roads Set 1.0.5](https://community.simtropolis.com/files/file/29715-project-akar-ui-enhancement/) — Yayie and the Project Akar team
+- [UniDirectional Networks (UDoN) 1.9](https://community.simtropolis.com/files/file/29585-offline-only-mod-unidirectional-networks-udon/) — xoxide and contributors
+- [Pedestrian Paths 2.0B](https://community.simtropolis.com/files/file/29473-offline-only-mod-%E2%80%9Cpedestrian-paths%E2%80%9D/) — xoxide and contributors
+- [Coastline & Waterways Tools](https://community.simtropolis.com/files/file/29591-offline-only-mod-%E2%80%9Ccoastline-waterways-tools%E2%80%9D/) — xoxide and contributors
+
+## Disclaimer
+
+Trinity United is a free, unofficial, non-commercial mod for SimCity (2013). This project is not endorsed by or affiliated with EA or its licensors.
+
+SimCity and Cities of Tomorrow belong to their respective owners. Third-party creators retain their rights. The MIT license in Setup/OpenSCP-LICENSE.txt covers OpenSCP. No blanket license is granted for the bundle.
+
+Use this experimental build in offline single-player only. Back up your saves first. The runtime can cause crashes or conflicts. Use at your own risk.
+
+Rights holders can request review or removal through [GitHub Issues](https://github.com/Sraldoriny/Trinity-United/issues). Identify the file and link to the original work. Keep personal information out of public reports.
+
+## Verify the download
+
+SHA-256 for `Trinity-United-8km-RC2-Guide.zip`
+
+```text
+e307399f7dc93d4c109c51b38f88bb88904103d45147df69256f8907ae58d052
+```
