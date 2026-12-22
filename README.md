@@ -6,6 +6,12 @@ Build across Cape Trinity as **one continuous 8 × 8 km city** in SimCity (2013)
 
 > This project is not endorsed by or affiliated with EA or its licensors.
 
+## See Trinity United in action
+
+[![Watch Trinity United gameplay on YouTube](https://i.ytimg.com/vi/MgLwKzhiyjs/hqdefault.jpg)](https://www.youtube.com/watch?v=MgLwKzhiyjs)
+
+[▶ Watch the 8 × 8 km city feature tour on YouTube](https://www.youtube.com/watch?v=MgLwKzhiyjs)
+
 ## Get RC2
 
 **[Download the RC2 installer ZIP](Trinity-United-8km-RC2-Guide.zip)** — 24.5 MB
@@ -22,9 +28,13 @@ If GitHub opens a file preview, choose **Download raw file**. Extract the instal
 
    ![EA app showing the SimCity install location and Open folder button](EA-install-location.png)
 
-   Your path may differ from the example. In File Explorer, look for the **SimCity** and **SimCityData** folders side by side. Press **Ctrl + L**, then **Ctrl + C** to copy the address.
+   Your path may differ from the example. In File Explorer, look for the **SimCity** and **SimCityData** folders side by side. Press **Ctrl + L** to highlight the full path in the address bar, then **Ctrl + C** to copy it.
 
-3. **Run the installer.** Right-click `Install.cmd` and choose **Run as administrator**. Approve the Windows prompt. At **Game folder**, press **Ctrl + V**, then **Enter**. Wait for **PASS** or **Already installed and verified**.
+   ![File Explorer showing the selected SimCity installation path](File-Explorer.png)
+
+   Copy the path from your own PC. The screenshot shows `D:\Gamez\SimCity` as an example.
+
+3. **Run the installer.** Right-click `Install.cmd` and choose **Run as administrator**. Approve the Windows prompt. When the terminal asks for **Game folder**, press **Ctrl + V** to paste the path you copied, then press **Enter**. Wait for **PASS** or **Already installed and verified**.
 4. **Check the mod.** Launch SimCity normally from EA. At the Single-player menu, skip Resume and press **Alt + Tab**. Run `Check runtime.cmd` as administrator and paste the same path. Wait for **two PASS messages** confirming all eight files match and OpenSCP R12 is active. If either is missing, quit before opening a city.
 5. **Start fresh.** Choose **Play → Create Game → Trinity United**. Name your region and claim **Trinity Bay**. There should be just one site.
 
@@ -66,5 +76,5 @@ Rights holders can request review or removal through [GitHub Issues](https://git
 SHA-256 for `Trinity-United-8km-RC2-Guide.zip`
 
 ```text
-e307399f7dc93d4c109c51b38f88bb88904103d45147df69256f8907ae58d052
+7a8a78fdc3531fe4c9ea2653f5c19075d7a27f8c48e2f67f09eb59967856288e
 ```
