@@ -1,0 +1,21 @@
+[package]
+name = "trinity"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+sc-map = {path="../scp/crates/sc-map"}
+sc-properties = {path="../scp/crates/sc-properties"}
+dbpf = {path="../scp/crates/dbpf"}
+serde_json = "1"
+serde = {version = "1", features = ["derive"]}
+image = { version = "0.25", default-features = false, features = ["png","jpeg"] }
+flate2 = "1"
+sha2 = "0.10"
+[profile.dev]
+opt-level = 1
+debug = false
+
+
+[[bin]]
+name = "trinity"
+path = "main.rs"

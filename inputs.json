@@ -1,0 +1,29 @@
+{
+  "files": {
+    "SimCity\\d3d9.dll": "5b4d509a5a6cabda138db1ae47ae83453c3b6b84c1f9326825d6a7c2409ef0ae",
+    "SimCity\\OpenSCP-map-runtime.ini": "4bf3ca1e54160c4cd31e0548a993d3b87540068b78825993e7fb96f52a9af6d8",
+    "SimCityData\\000_00000_000_000_OpenSCP_MapUI.package": "2b67e77ac16b0906d0583897205ec1ac6029a5d767bcbd91163f070e55dcf962",
+    "SimCityData\\003_LandPlan_Camera44.package": "da337776bc451d8858db2459c11cfb730dc7a045be8f3c98fa24a127505c3051",
+    "SimCityData\\OpenSCP_c52f0a2f6c51c7961e80f952c6bc6382f2580e60f4577d40fa727269a32a5129.package": "c52f0a2f6c51c7961e80f952c6bc6382f2580e60f4577d40fa727269a32a5129",
+    "SimCityData\\000_TrinityUnited_Sewage01.package": "4fa64bcb604960287e7a257e0ef728d4c0446764592fa3e8bf689fd95fa2c606",
+    "SimCityData\\001_TrinityUnited_Roads02.package": "91d42f1a77ae99898876fd6c96ede553176ac65bcc58282386c5e38ab078c8e6",
+    "SimCityData\\002_TrinityUnited_Towers100.package": "775cc1b44744c93d43d1383c55c0bd877c22da23232d715a897f7f5271e2ff60"
+  },
+  "required": {
+    "SimCity\\SimCity.exe": "4e5f136a7bf58a52c4b97ed9c9a615a118d4a696e13aa8caa6a0a51fd4516d35",
+    "SimCityData\\SimCity_App.package": "95b21473b9692c48a879366af226c0768150dbbfd762274b3e01addea7216de0",
+    "SimCityData\\SimCity_DLC0.package": "7bae9222763752a6cbd8a9c240eb72cf8bc17c2cc86821ca60cb6759c0ef36a1",
+    "SimCityData\\SimCity_Game.package": "0663accdc5bd2930583604615f7a2c9440e3182b656e31b58f4617ae83344a53",
+    "SimCityData\\SimCity_Graphics.package": "2ed0d29c1f4856ba6215353ed8d84acb99c79fc952b19ec2ef26f92331d5d4a8",
+    "SimCityData\\SimCityDataEP1.package": "75464126214762822fa132e21211ba0772cde20a7470422a24544285ea9b9231",
+    "SimCityUserData\\EcoGame\\SimCityDLCEP1-Scripts_287520926.package": "0a3f66804d9a99a626509b42c76d3c308a53f9fb2d84529f621a88bf85043ff9",
+    "SimCityUserData\\EcoGame\\SimCity-Scripts_287520926.package": "77ddced4a23a818673e44c19649732390d8771bc5a1434583032e5841baedd04"
+  },
+  "roads": {
+    "000_OFFLINE_DLC_UI_OBJECTS_SUGC_TEAM1_20140716_2_0_Akar.package": "868d4a146c40cb3fc273fb4e7d1ebb1e90e09bb1095893601799d4f81d28b531",
+    "001_OFFLINE_DLC_UI_OBJECTS_SUGC_TEAM1_20140716_1.0.5_AkarRoadsSet.package": "57137fa7aa1de28124e24bd2dbc6a9995f1dfdc78f48ec127abfb99e9f71972d",
+    "009_OFFLINE_DLC_UI_O_ECTS_SUGC_TEAM1_20_0818_1_9_UDoN.package": "ffb76c5f6de8e64a73886cafae0f307b3581492767611481d87fcfa7c070f430",
+    "OFFLINE-ONLY_CoastlineAndWaterwaysTools.package": "5a4df0335f6642f0d4d3288ba9868924d9232b0247c5e8c80730fa197f9f440c",
+    "003_OFFLINE_DLC_UI_OBJECTS_SUGC_TEAM1_20140814_2_0_PedestrianPath.package": "eac0865041c3c183c67a1fe88ed50c3ea7400cf46d38d25771131084f1ebd588"
+  }
+}

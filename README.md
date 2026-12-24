@@ -4,6 +4,14 @@ Build across Cape Trinity as **one continuous 8 × 8 km city** in SimCity (2013)
 
 **Release candidate 2** · Windows · EA app · Cities of Tomorrow required · Single-player only
 
+<p align="center">
+  <a href="https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.2/Trinity-United-8km-RC2-Guide.zip"><img src="download.svg" width="460" alt="Download Trinity United RC2 for Windows as a ZIP"></a>
+</p>
+
+**[Download RC2 directly](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.2/Trinity-United-8km-RC2-Guide.zip)** · 24.5 MB · [Release notes](https://github.com/Sraldoriny/Trinity-United/releases/tag/v1.0.0-rc.2)
+
+Right-click the downloaded ZIP and choose **Extract All**. Open **README.html** for the illustrated guide. GitHub’s automatic source archives are for developers.
+
 > This project is not endorsed by or affiliated with EA or its licensors.
 
 ## See Trinity United in action
@@ -11,12 +19,6 @@ Build across Cape Trinity as **one continuous 8 × 8 km city** in SimCity (2013)
 [![Watch Trinity United gameplay on YouTube](https://i.ytimg.com/vi/MgLwKzhiyjs/hqdefault.jpg)](https://www.youtube.com/watch?v=MgLwKzhiyjs)
 
 [▶ Watch the 8 × 8 km city feature tour on YouTube](https://www.youtube.com/watch?v=MgLwKzhiyjs)
-
-## Get RC2
-
-**[Download the RC2 installer ZIP](Trinity-United-8km-RC2-Guide.zip)** — 24.5 MB
-
-If GitHub opens a file preview, choose **Download raw file**. Extract the installer ZIP with **Extract All** and keep the extracted files together. The folder contains an illustrated `README.html`, a map and a testing checklist.
 
 > [!IMPORTANT]
 > Back up `Documents\SimCity\Games` before installing. Keep regular cities closed while the 8 km mod is active. The archive contains the OpenSCP R12 runtime, which loads inside SimCity. Use a clean game installation without other mods or a replacement `d3d9.dll`.
@@ -50,6 +52,10 @@ If GitHub opens a file preview, choose **Download raw file**. Extract the instal
 ## Return to regular cities
 
 Close SimCity. Run `Uninstall.cmd` as administrator and paste the same game folder. Reinstall RC2 before opening an 8 km save. If setup reports a conflict or a different game build, stop and check `Setup/Details.txt`.
+
+## Build from source
+
+See [BUILD.md](BUILD.md) for the map builder, overlay tools, installer layout and required external inputs.
 
 ## Credits
 

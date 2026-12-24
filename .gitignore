@@ -1,0 +1,9 @@
+/target/
+/out/
+/inputs/
+/isolated.dbpf
+__pycache__/
+*.package
+*.dll
+*.zip
+*.egb
