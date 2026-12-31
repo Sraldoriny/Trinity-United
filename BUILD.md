@@ -1,8 +1,8 @@
-# RC3 developer notes
+# RC3.1 developer notes
 
-Players should use the [Windows ZIP](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.3/Trinity-United-8km-RC3.zip) and its illustrated guide.
+Players should use the [Windows ZIP](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.3.1/Trinity-United-8km-RC3.1.zip) and its illustrated guide.
 
-The executable installer source is Manage.ps1. The three CMD launchers expect it in Setup. The installer checks the EA files, backs up the current user's expansion scripts and applies a version-specific delta. RC3-files.json records all 14 mod hashes plus the before and after expansion hashes. The game and full expansion scripts are excluded.
+The executable installer source is Manage.ps1. The three CMD launchers expect it in Setup. The installer checks the EA files, backs up four packages and applies the expansion delta plus eight records from the verified Roads02 and Counts payloads. Manage.ps1 pins the extra package hashes and DBPF offsets. RC3.1 shares the RC3 receipt for direct upgrades. RC3-files.json records all 14 mod hashes plus the before and after expansion hashes. The game and full expansion scripts are excluded.
 
 ## Stage a matching local installer
 

@@ -63,6 +63,85 @@ function Set-Expansion([bool]$Enable){
  }finally{if([IO.File]::Exists($tmp)){[IO.File]::Delete($tmp)}}
 }
 
+# Reuse the verified RC3 payload for the eight replacement DBPF records.
+function Write-Aligned($item,$temp){
+ [IO.File]::Copy($item.backup,$temp,$false)
+ $stream=[IO.File]::Open($temp,'Open','ReadWrite','None')
+ try{
+  $writer=[IO.BinaryWriter]::new($stream)
+  $reader=[IO.BinaryReader]::new($stream)
+  $stream.Position=64
+  $offset=$reader.ReadUInt32()
+  $stream.Position=$offset
+  $index=$reader.ReadBytes($stream.Length-$offset)
+  $stream.Position=$offset
+  foreach($record in $item.rows){
+   $source=[IO.File]::OpenRead((Join-Path $payload $record.file))
+   try{
+    $source.Position=$record.start
+    $block=[IO.BinaryReader]::new($source).ReadBytes($record.size)
+   }finally{$source.Dispose()}
+   $pos=8+28*$record.row+12
+   [BitConverter]::GetBytes([uint32]$stream.Position).CopyTo($index,$pos)
+   [BitConverter]::GetBytes([uint32](2147483648L+$block.Length)).CopyTo($index,($pos+4))
+   [BitConverter]::GetBytes([uint32]$block.Length).CopyTo($index,($pos+8))
+   [BitConverter]::GetBytes([uint32]65536).CopyTo($index,($pos+12))
+   $writer.Write($block)
+  }
+  $newOffset=[uint32]$stream.Position
+  $writer.Write($index)
+  $stream.Position=64
+  $writer.Write($newOffset)
+  $writer.Flush()
+ }finally{$stream.Dispose()}
+}
+function Set-Packages([bool]$Enable){
+ $done=@()
+ $temps=@()
+ try{
+  foreach($item in $packages){
+   $item.hash=Read-Hash $item.path
+   if($item.hash -notin @($item.original,$item.aligned)){throw "Unsupported package at $($item.path). Keep your backups."}
+   if(!$Enable -and $item.hash -eq $item.original){continue}
+   if($item.hash -eq $item.original -and ![IO.File]::Exists($item.backup)){
+    [IO.File]::Copy($item.path,$item.backup,$false)
+   }
+   Confirm-File $item.backup $item.original
+   $item.target=if($Enable){$item.aligned}else{$item.original}
+   if($item.hash -eq $item.target){continue}
+   $item.temp=$item.path+".$tag.new"
+   $item.prior=$item.path+".$tag.previous"
+   $temps+=$item
+   if($Enable){Write-Aligned $item $item.temp}else{[IO.File]::Copy($item.backup,$item.temp,$false)}
+   Confirm-File $item.temp $item.target
+  }
+  foreach($item in $temps){
+   Confirm-Idle
+   Confirm-File $item.path $item.hash
+   [IO.File]::Replace($item.temp,$item.path,$item.prior)
+   $done+=$item
+   Confirm-File $item.prior $item.hash
+   Confirm-File $item.path $item.target
+  }
+  Set-Expansion $Enable
+ }catch{
+  $problem=$_
+  [array]::Reverse($done)
+  foreach($item in $done){
+   [IO.File]::Replace($item.prior,$item.path,$item.temp)
+   Confirm-File $item.path $item.hash
+  }
+  throw $problem
+ }finally{
+  foreach($item in $temps){
+   try{[IO.File]::Delete($item.temp)}catch{Write-Warning $item.temp}
+  }
+ }
+ foreach($item in $done){
+  try{[IO.File]::Delete($item.prior)}catch{Write-Warning $item.prior}
+ }
+}
+
 $receipt='Trinity-United-8km-RC3.installed'
 $version='Trinity United RC3 '+'8dd1085d70e30a52'
 $interactive=[string]::IsNullOrWhiteSpace($GameRoot)
@@ -101,7 +180,7 @@ function Confirm-Running([string]$RootPath) {
 try {
  $admin=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
  if(!$admin.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){throw 'Right-click the CMD file and choose Run as administrator.'}
- Write-Host "Trinity United RC3 | $Mode | Offline only" -ForegroundColor Cyan
+ Write-Host "Trinity United RC3.1 | $Mode | Offline only" -ForegroundColor Cyan
  if($interactive){
   Write-Host 'EA app > SimCity > Properties > Install location > Open folder'
   Write-Host 'In Explorer press Ctrl+L then Ctrl+C. Paste here with Ctrl+V and press Enter.'
@@ -123,11 +202,28 @@ try {
  if($Mode -ne 'Check'){Confirm-Idle}
  if(Test-Path -LiteralPath (Join-Path $bin 'OpenSCP-d3d9-backend.dll')){throw 'A separate backend is active. Keep that installation separate from this kit.'}
  if($Mode -ne 'Remove'){
-  foreach($n in $required.Keys){Confirm-File (Join-Path $root $n) $required[$n]}
+  foreach($n in $required.Keys){if($n -eq 'SimCityData\SimCity_Game.package'){continue};Confirm-File (Join-Path $root $n) $required[$n]}
   foreach($entry in Get-ChildItem -LiteralPath $data -Filter '*.package' -File -Force){
    if($entry.Name -notin $known -and !$files.Contains('SimCityData\'+$entry.Name)){throw "Extra mod or unknown package $($entry.Name). Use a clean installation."}
   }
  }
+ $packages=@(
+  @{path=(Join-Path (Split-Path -Parent $ep) 'SimCity-Scripts_287520926.package'); original='77ddced4a23a818673e44c19649732390d8771bc5a1434583032e5841baedd04'; aligned='3721b690f216aa5a972b88b731b6df941f724c9106fabd937e292bca0eca6751'; rows=@(
+   @{row=5778; file='SimCityData\002_TrinityUnited_Counts.package'; start=96; size=532}
+   @{row=6261; file='SimCityData\001_TrinityUnited_Roads02.package'; start=317868; size=536}
+   @{row=6811; file='SimCityData\001_TrinityUnited_Roads02.package'; start=314032; size=496}
+   @{row=7334; file='SimCityData\001_TrinityUnited_Roads02.package'; start=319472; size=460}
+   @{row=8125; file='SimCityData\001_TrinityUnited_Roads02.package'; start=304675; size=556}
+  )}
+  @{path=(Join-Path (Split-Path -Parent $ep) 'SimCityDLCWorship-Scripts_276985846.package'); original='a2616925747eca26134b1554aee2690e285d1fe9640f7e6465ad49195eb69a3d'; aligned='6b2653b570bfbe6601c0980b0bb950be92bc4a3afaeb9f88b784b8b1eb09ef73'; rows=@(
+   @{row=28; file='SimCityData\002_TrinityUnited_Counts.package'; start=628; size=360}
+  )}
+  @{path=(Join-Path $data 'SimCity_Game.package'); original='0663accdc5bd2930583604615f7a2c9440e3182b656e31b58f4617ae83344a53'; aligned='669d66e3b307c796d31611845557132819d45ec015e4603397be0677e4f92879'; rows=@(
+   @{row=5206; file='SimCityData\001_TrinityUnited_Roads02.package'; start=399411; size=913}
+   @{row=5930; file='SimCityData\001_TrinityUnited_Roads02.package'; start=406363; size=821}
+  )}
+ )
+ foreach($item in $packages){$item.backup=$item.path+'.Trinity-RC3.1.original'}
  $marker=Join-Path $root $receipt
  $installed=Test-Path -LiteralPath $marker
  if($installed){
@@ -148,17 +244,19 @@ try {
  }
  if(!$installed -and $old.Count){throw 'Pre-existing files detected without the RC3 receipt. Use a clean game folder.'}
  if($installed -and $old.Count -ne $files.Count -and $Mode -ne 'Remove'){throw 'Incomplete installation. Use Uninstall then Install.'}
- if(!$installed -and $Mode -notin @('Install','Remove')){throw 'Install RC3 before running this command.'}
+ if(!$installed -and $Mode -notin @('Install','Remove')){throw 'Install RC3.1 before running this command.'}
  $tag=[guid]::NewGuid().ToString('N')
  if($Mode -eq 'Check'){
+  foreach($item in $packages){Confirm-File $item.path $item.aligned; Confirm-File $item.backup $item.original}
+  Confirm-File ($ep+".Trinity-RC3.original") $original
   Confirm-File $ep $patched
-  Write-Host "PASS | All $($files.Count) files verified. Expansion counters verified." -ForegroundColor Green
+  Write-Host "PASS | All $($files.Count) files verified. All four packages and backups verified." -ForegroundColor Green
   Confirm-Running $root
  }elseif($Mode -eq 'Install'){
   Confirm-Directory (Split-Path -Parent $ep)
-  if($installed){Set-Expansion $true; Write-Host 'PASS | Already installed and verified.'}
+  if($installed){Set-Packages $true; Write-Host 'PASS | RC3.1 installed and verified.'}
   else{
-   Write-Host 'Installing RC3 including the OpenSCP R12 runtime.'
+   Write-Host 'Installing RC3.1 including the OpenSCP R12 runtime.'
    $added=@()
    $owned=$false
    try{
@@ -178,7 +276,7 @@ try {
       Confirm-File $path $files[$n]
      }finally{if([IO.File]::Exists($temp)){[IO.File]::Delete($temp)}}
     }
-    Set-Expansion $true
+    Set-Packages $true
    }catch{
     $reason=$_
     [array]::Reverse($added)
@@ -205,7 +303,7 @@ try {
     [IO.File]::Move($path,"$path.$tag.old")
     $moved+=$n
    }
-   if($installed){Set-Expansion $false; [IO.File]::Delete($marker)}
+   if($installed){Set-Packages $false; [IO.File]::Delete($marker)}
   }catch{
    $reason=$_
    [array]::Reverse($moved)
