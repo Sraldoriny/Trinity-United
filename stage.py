@@ -1,13 +1,13 @@
-"""Stage a runnable installer after overlays.py. Does not touch the live game."""
+"""Stage a runnable installer from verified RC3 inputs. Does not touch the live game."""
 import shutil,json,hashlib
 from pathlib import Path
 payload=Path("out/Payload")
 release=Path("out/Installer")
-files=json.loads(Path("inputs.json").read_text())["files"]
+files=json.loads(Path("RC3-files.json").read_text())["files"]
 for key,h in files.items():
     f=payload/key.replace(chr(92),"/")
     if hashlib.sha256(f.read_bytes()).hexdigest()!=h:
-        raise ValueError(f"Unexpected RC2 data in {f}")
+        raise ValueError(f"Unexpected RC3 data in {f}")
 if release.exists():
     raise FileExistsError("Move the previous out/Installer before staging again.")
 for key in files:

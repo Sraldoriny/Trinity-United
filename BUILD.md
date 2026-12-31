@@ -1,31 +1,13 @@
-# Building Trinity United RC2
+# RC3 developer notes
 
-Players can use the [Windows installer](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.2/Trinity-United-8km-RC2-Guide.zip). The command files in this checkout are installer source. Run them only after staging the installer.
+Players should use the [Windows ZIP](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.3/Trinity-United-8km-RC3.zip) and its illustrated guide.
 
-## Required inputs
+The executable installer source is Manage.ps1. The three CMD launchers expect it in Setup. The installer checks the EA files, backs up the current user's expansion scripts and applies a version-specific delta. RC3-files.json records all 14 mod hashes plus the before and after expansion hashes. The game and full expansion scripts are excluded.
 
-- Windows, Rust with Cargo (edition 2024), Python 3.11 or newer and Node.js. Leave Python assertions enabled.
-- An installed English-language EA copy of SimCity (2013) with Cities of Tomorrow, unmodified game packages and single-player scripts revision 287520926. Start Single-player once, then quit.
-- A sibling checkout of [OpenSCP](https://github.com/Fluffy-SC2013/fluffy-open-scp) named `scp`. This build targets the native 8K R12 API, contract `openscp.native-8k/2026-12-14-r12`. The workspace must expose the three crates listed in Cargo.toml and the corresponding `crates/sc-map/src/native_8k/d3d9.dll`. The exact upstream commit was not recorded. Newer releases may have different APIs. The runtime binary is an external input.
-- For the overlay step, obtain the five original road mods from the links in the README. Place the five extracted package files directly in `inputs/` using the exact names under `roads` in inputs.json. Use the high-resolution Akar package. Leave the game scripts supplied with third-party mods out of this folder.
+## Stage a matching local installer
 
-## Build from the repository root
+1. On Windows with Python 3.11 or newer, extract the release and copy its Setup/Payload to out/Payload.
+2. Run python stage.py from this directory. The script checks the hashes and stages the installer in out/Installer. Use the release ZIP for the illustrated guide.
+3. To rebuild the transport and quota packages separately, set SIMCITY_ROOT to the matching EA folder with SimCityUserData/EcoGame populated. Supply the intermediate RC2 Plus road package in inputs/001_TrinityUnited_Roads02.package and run python rc3.py before staging. The intermediate input has SHA-256 669720673f80540af0dd1ff97791a8b8c596130510b9abb5858943a6609e14b5. This development input is separate from the public RC2 release.
 
-Set the game folder to the directory containing SimCity and SimCityData. For example, in PowerShell
-
-```powershell
-$env:SIMCITY_ROOT = 'C:\Program Files\EA Games\SimCity'
-cargo run --locked
-python audit.py
-python overlays.py
-python stage.py
-```
-
-Stop if any command fails. Use a fresh checkout for a repeat build. These steps write to the working directory. They do not install into the game.
-
-1. The Rust builder reads local game data and assembles the single city, transport routes, resource fields, artwork, map selector and runtime configuration.
-2. The audit checks the generated JavaScript, terrain, water depth and routes. It requires the external runtime to match the builder receipt.
-3. The Python overlay builder merges road inputs and applies the camera, service, worker and tower settings. It checks all eight output files against RC2 using SHA-256. A mismatch indicates incompatible inputs or a changed build.
-4. The staging script puts the installer in `out/Installer` and includes the Markdown guide. The published ZIP also has illustrated documentation and a map checklist. This process verifies the mod payload, not a byte-identical ZIP.
-
-The original game, OpenSCP runtime and community road mods are separate inputs. Keep local inputs, generated packages and saves out of commits. The included OpenSCP license applies to OpenSCP only.
+The map compiler, overlays.py, audit.py and inputs.json describe the original RC2 pipeline. They cannot regenerate all RC3 maps or the merged intermediate road pack. The full source archive alone cannot produce a playable release. The [RC2 tag](https://github.com/Sraldoriny/Trinity-United/tree/v1.0.0-rc.2) preserves the matching original instructions and installer.

@@ -1,14 +1,14 @@
 # Trinity United · 8 km
 
-Build across Cape Trinity as **one continuous 8 × 8 km city** in SimCity (2013). RC2 includes one-way roads, ramps, roundabouts, pedestrian paths, extended zoom, resource maps and adjustments for long-distance utilities and commuting.
+Build one 8 × 8 km city in Trinity United, Whitewater United or Flatwater, or connect four cities across Viridian United in SimCity (2013).
 
-**Release candidate 2** · Windows · EA app · Cities of Tomorrow required · Single-player only
+**Release candidate 3** · Windows · EA app · Cities of Tomorrow required · Single-player only
 
 <p align="center">
-  <a href="https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.2/Trinity-United-8km-RC2-Guide.zip"><img src="download.svg" width="460" alt="Download Trinity United RC2 for Windows as a ZIP"></a>
+  <a href="https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.3/Trinity-United-8km-RC3.zip"><img src="download.svg" width="460" alt="Download Trinity United RC3 for Windows as a ZIP"></a>
 </p>
 
-**[Download RC2 directly](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.2/Trinity-United-8km-RC2-Guide.zip)** · 24.5 MB · [Release notes](https://github.com/Sraldoriny/Trinity-United/releases/tag/v1.0.0-rc.2)
+**[Download RC3 directly](https://github.com/Sraldoriny/Trinity-United/releases/download/v1.0.0-rc.3/Trinity-United-8km-RC3.zip)** · 72.1 MB · [Release notes](https://github.com/Sraldoriny/Trinity-United/releases/tag/v1.0.0-rc.3)
 
 Right-click the downloaded ZIP and choose **Extract All**. Open **README.html** for the illustrated guide. GitHub’s automatic source archives are for developers.
 
@@ -25,7 +25,7 @@ Right-click the downloaded ZIP and choose **Extract All**. Open **README.html** 
 
 ## Install in five steps
 
-1. **Prepare the game.** If RC1 is installed, remove it with its own uninstaller first. Open unmodified SimCity in Single-player once, then quit completely.
+1. **Prepare the game.** If a previous version is installed, remove it with its own uninstaller first. Open unmodified SimCity in Single-player once, then quit completely.
 2. **Find your game folder.** In your EA app library, open SimCity’s properties. Under **Install location**, select **Open folder**.
 
    ![EA app showing the SimCity install location and Open folder button](EA-install-location.png)
@@ -37,25 +37,36 @@ Right-click the downloaded ZIP and choose **Extract All**. Open **README.html** 
    Copy the path from your own PC. The screenshot shows `D:\Gamez\SimCity` as an example.
 
 3. **Run the installer.** Right-click `Install.cmd` and choose **Run as administrator**. Approve the Windows prompt. When the terminal asks for **Game folder**, press **Ctrl + V** to paste the path you copied, then press **Enter**. Wait for **PASS** or **Already installed and verified**.
-4. **Check the mod.** Launch SimCity normally from EA. At the Single-player menu, skip Resume and press **Alt + Tab**. Run `Check runtime.cmd` as administrator and paste the same path. Wait for **two PASS messages** confirming all eight files match and OpenSCP R12 is active. If either is missing, quit before opening a city.
-5. **Start fresh.** Choose **Play → Create Game → Trinity United**. Name your region and claim **Trinity Bay**. There should be just one site.
+4. **Check the mod.** Launch SimCity normally from EA. At the Single-player menu, skip Resume and press **Alt + Tab**. Run `Check runtime.cmd` as administrator and paste the same path. Wait for **two PASS messages** confirming all 14 files and the expansion patch match and OpenSCP R12 is active. If either is missing, quit before opening a city.
+5. **Start fresh.** Choose **Play → Create Game** and select a region. Claim one city. For a first run, try **Flatwater → Test Harbor**.
 
-## What to test
 
-- [ ] Zone along roads across an old city boundary and check that buildings grow.
-- [ ] Try a one-way loop, then check traffic and utility service across a highway.
-- [ ] Compare the water, wind, oil and ore maps with the city’s actual production.
-- [ ] Save, quit, reopen the same region and check roads, buildings and zoning.
+## What’s new in RC3
 
-**Known limits** — The ninth MegaTower was refused in testing. ControlNet shading may still end near the Academy. This build uses Utilities 05 and excludes the later Coverage 06 experiment.
+**Three more regions** join Trinity United. Choose Whitewater United for a river valley, Flatwater for a flat building site with water, or Viridian United for four connected 8 × 8 km cities. Switch corners in Region View. Viridian starts with 22 highway exits and a simplified network of 789 segments per city. Road and rail elevations have been adjusted at crossings and borders.
 
-## Return to regular cities
+**Highways and exits** now include the regional-style Trinity Highway and a large placeable interchange. Turn the mouse wheel to rotate it in 30° steps without zooming. Placement clears trees under the ramps. Extend the short arm with an ordinary street and connect highways to the other two ends. Newly placed exits use three removable internal roads so you can bulldoze and rebuild on the same spot.
 
-Close SimCity. Run `Uninstall.cmd` as administrator and paste the same game folder. Reinstall RC2 before opening an 8 km save. If setup reports a conflict or a different game build, stop and check `Setup/Details.txt`.
+**Road and rail editing** lets you bulldoze highway and regional rail sections inside the city. The roads menu has fewer empty tools, and Trains uses a single track tool. Build and remove tracks, place passenger stations and carry power, water and sewage across highway bridges. Keep at least one route out of town.
 
-## Build from source
+**Larger cities** get faster freight deliveries and longer worker searches alongside RC2’s extended camera, long-distance utilities, one-way roads, ramps, roundabouts, pedestrian paths and waterway tools.
 
-See [BUILD.md](BUILD.md) for the map builder, overlay tools, installer layout and required external inputs.
+**More landmarks, houses of worship and MegaTowers** can share a city. RC3 raises the shared limits and supports more than eight towers, including Elite bases. Original building information, demolition and floor rules stay in place. Individual unlocks and uniqueness rules can still apply. The counter ceiling of 999,999 doesn’t guarantee the game can handle that many buildings.
+
+**A leaner setup** keeps the OpenSCP R12 map runtime. The experimental Great Works and extra crash add-on are excluded. The installer backs up the local Cities of Tomorrow script package and applies the tower changes to your own copy. Uninstall restores the original.
+
+## Before playing
+
+Use the Windows EA app version of SimCity (2013) with Cities of Tomorrow in offline single-player. Back up your cities, uninstall RC2 with its own uninstaller and start a fresh region. Existing saves keep their old networks and may retain invisible roads from earlier tests. Avoid loading regular cities or experimental Great Works saves with RC3 active.
+
+Large cities can still slow down or crash. ControlNet coverage may fall short over long distances. RC3 was playtested on the development PC. A second-PC test is still welcome.
+
+
+## Restore or repair
+
+Keep the extracted folder. Run all CMD files as administrator under the Windows account you play with. If EA resets the expansion counters, exit SimCity and run Install.cmd again. If a file check fails, keep your backup and report the exact message.
+
+To return to normal cities, quit and run Uninstall.cmd. This removes matching mod files and restores the original expansion package from its .Trinity-RC3.original backup in AppData. Keep RC3 installed when opening cities built with the new interchange. Older versions lack its road type.
 
 ## Credits
 
@@ -79,8 +90,10 @@ Rights holders can request review or removal through [GitHub Issues](https://git
 
 ## Verify the download
 
-SHA-256 for `Trinity-United-8km-RC2-Guide.zip`
+SHA-256 for Trinity-United-8km-RC3.zip
 
-```text
-7a8a78fdc3531fe4c9ea2653f5c19075d7a27f8c48e2f67f09eb59967856288e
-```
+~~~text
+3528d35e77b590823774500f2cef8380992d7a0d23fe330dcdd2ab332597e4b0
+~~~
+
+[Developer notes](BUILD.md)
