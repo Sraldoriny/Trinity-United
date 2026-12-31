@@ -51,7 +51,7 @@ Right-click the downloaded ZIP and choose **Extract All**. Open **README.html** 
 
 **Larger cities** get faster freight deliveries and longer worker searches alongside RC2’s extended camera, long-distance utilities, one-way roads, ramps, roundabouts, pedestrian paths and waterway tools.
 
-**More landmarks, houses of worship and MegaTowers** can share a city. RC3 raises the shared limits and supports more than eight towers, including Elite bases. Original building information, demolition and floor rules stay in place. Individual unlocks and uniqueness rules can still apply. The counter ceiling of 999,999 doesn’t guarantee the game can handle that many buildings.
+**More landmarks and MegaTowers** can share a city. RC3 raises the shared limits and supports more than eight towers, including Elite bases. Original building information, demolition and floor rules stay in place. Individual unlocks and uniqueness rules can still apply. The counter ceiling of 999,999 doesn’t guarantee the game can handle that many buildings.
 
 **A leaner setup** keeps the OpenSCP R12 map runtime. The experimental Great Works and extra crash add-on are excluded. The installer backs up the local Cities of Tomorrow script package and applies the tower changes to your own copy. Uninstall restores the original.
 
